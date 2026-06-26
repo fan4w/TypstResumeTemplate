@@ -98,7 +98,7 @@
 
 #let skill(name, body) = [
   #text(fill: secondary)[#name] #h(8pt)#body
-  #v(2pt)
+  #v(0.5pt)
 ]
 
 #let bullet-list(items) = [
@@ -136,9 +136,16 @@
 ]
 
 #let render-skills(entries) = [
-  #for entry in entries [
-    #skill(entry.name, entry.body)
-  ]
+  #grid(
+    columns: (70pt, 1fr),
+    column-gutter: 10pt,
+    row-gutter: 2.5pt,
+    align: (left + horizon, left + horizon),
+    ..entries.map(entry => (
+      text(fill: secondary)[#entry.name],
+      entry.body,
+    )).flatten(),
+  )
 ]
 
 #let resume(
@@ -150,7 +157,7 @@
   set page(paper: paper, margin: margin)
   set text(font: font, size: 10.6pt, fill: primary, lang: "zh")
   set par(justify: false, leading: 0.34em)
-  set list(marker: text(font: "Symbols Nerd Font", fill: primary)[\u{f105}], indent: 0.95em, body-indent: 0.45em, spacing: 7pt)
+  set list(marker: text(font: "Symbols Nerd Font", fill: primary)[\u{f105}], indent: 0.95em, body-indent: 0.45em, spacing: 5.5pt)
   show link: set text(fill: links)
 
   header(content.profile)
@@ -165,12 +172,12 @@
   }
 
   if field(content, "experience", ()) != () {
-    section(fa("\u{f200}", size: 10pt), "EXPERIENCE")
+    section(fa("\u{f200}", size: 10pt), "EXPERIENCE", before: 3pt, after: -4pt)
     render-entries(content.experience)
   }
 
   if field(content, "skills", ()) != () {
-    section(fa("\u{f085}", size: 10pt), "Skills")
+    section(fa("\u{f085}", size: 10pt), "Skills", before: 3pt, after: -4pt)
     render-skills(content.skills)
   }
 }
